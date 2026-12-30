@@ -14,6 +14,7 @@ import {
   Share2
 } from 'lucide-react'
 import { appInfo } from '../data.js'
+import { repoUrl } from '../lib/releases.js'
 import { Sheet } from './ui.jsx'
 
 const LANGUAGES = [
@@ -22,9 +23,7 @@ const LANGUAGES = [
   { value: 'en', label: 'English' }
 ]
 
-const SHARE_URL = import.meta.env.VITE_SHARE_URL || (import.meta.env.VITE_GITHUB_REPO
-  ? 'https://github.com/' + import.meta.env.VITE_GITHUB_REPO
-  : location.origin + location.pathname)
+const SHARE_URL = import.meta.env.VITE_SHARE_URL?.trim() || repoUrl
 
 
 export default function SettingsPage({ files,

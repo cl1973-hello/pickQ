@@ -416,6 +416,8 @@ const english = new Map(Object.entries({
   "邮箱或微信，方便回访": "Email or WeChat",
   "提交中…": "Submitting…",
   "开源许可": "Licenses",
+  "已在浏览器打开 MIT 开源许可": "Opened the MIT License in your browser",
+  "暂无正式发布版本": "No published release yet",
   "先整理，再导入": "Prepare before importing",
   "文件格式": "File format",
   "AI 整理提示词": "AI formatting prompt",

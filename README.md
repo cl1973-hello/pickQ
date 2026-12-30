@@ -75,7 +75,7 @@ Windows 下进入 `android` 后可用 `.\gradlew.bat assembleDebug`。调试包�
 | 变量 | 用途 |
 |---|---|
 | `VITE_APK_URL` / `VITE_SHARE_URL` | 安装包下载地址与分享网址 |
-| `VITE_GITHUB_REPO` | 公开仓库的 `owner/repo`，用于检查正式版本 |
+| `VITE_GITHUB_REPO` | 默认使用 `cl1973-hello/pickQ`，用于检查正式版本、反馈、许可及默认指南和分享链接 |
 | `VITE_APP_VERSION` | 应用版本，构建时优先采用有效的版本标签 |
 | `VITE_DOC_URL` | 使用指南地址 |
 | `VITE_FEEDBACK_ENDPOINT` | 可选反馈代理地址 |

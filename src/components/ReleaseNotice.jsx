@@ -29,7 +29,7 @@ export function useRelease() {
         setLatest(tag)
         setError('')
         try {localStorage.setItem(key,JSON.stringify({tag,time:Date.now()}))} catch {}
-        if (isNewer(tag,appInfo.version)) setPending(tag)
+        if (tag && isNewer(tag,appInfo.version)) setPending(tag)
       } catch {
         if (manual) setError('暂时无法获取发布信息，请检查网络及仓库设置')
       } finally {busy=false;setChecking(false)}

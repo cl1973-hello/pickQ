@@ -14,15 +14,17 @@ import {
 } from 'lucide-react'
 import { appInfo } from '../data.js'
 
-const GITHUB_REPO = import.meta.env.VITE_GITHUB_REPO?.trim() || ''
-const DOC_URL = import.meta.env.VITE_DOC_URL?.trim() || (GITHUB_REPO ? `https://github.com/${GITHUB_REPO}#readme` : '')
+import { repo as GITHUB_REPO, repoUrl, apiUrl } from '../lib/releases.js'
+
+const DOC_URL = import.meta.env.VITE_DOC_URL?.trim() || repoUrl + '#readme'
+const LICENSE_URL = repoUrl + '/blob/main/LICENSE'
 const AUTHOR = 'cl1973-hello'
 const AUTHOR_URL = `https://github.com/${AUTHOR}`
 
 export default function AboutPage({ onBack, onToast, release }) {
   const tr = useI18n()
   const { checking, latest, error, checkUpdate } = release
-  const version = error || (latest && '最新发布 ' + latest + ' · 当前 v' + appInfo.version)
+  const version = error || (latest === null ? tr('暂无正式发布版本') : latest && '最新发布 ' + latest + ' · 当前 v' + appInfo.version)
   const [feedbackOpen, setFeedbackOpen] = useState(false)
   const [token,authorize]=useState('')
   const [body, setBody] = useState('')
@@ -62,7 +64,7 @@ export default function AboutPage({ onBack, onToast, release }) {
 
     try {
       const res = await fetch(
-        endpoint||'https://api.github.com/repos/'+GITHUB_REPO+'/issues',
+        endpoint||apiUrl+'/issues',
         {
           method: 'POST',redirect:'error',
           headers: {
@@ -295,7 +297,12 @@ export default function AboutPage({ onBack, onToast, release }) {
           <Row
             icon={Info}
             label="开源许可"
-            onClick={() => onToast?.('演示原型：未接入开源许可')}
+            value="MIT"
+            right={<ExternalLink size={13} className="c-text-3 shrink-0" />}
+            onClick={() => {
+              window.open(LICENSE_URL, '_blank', 'noopener')
+              onToast?.(tr('已在浏览器打开 MIT 开源许可'))
+            }}
           />
         </section>
 

@@ -159,9 +159,6 @@ export default function AboutPage({ onBack, onToast, release }) {
           <p className="t-label c-text-3 mt-3.5 leading-relaxed">
             将知识转化成题库，将题库转化成知识
           </p>
-          <span className="t-label c-text-3 mt-2 tabular-nums">
-            版本 {appInfo.version} · {appInfo.build} · {appInfo.channel}
-          </span>
         </section>
 
         {/* ---------- 作者 ---------- */}

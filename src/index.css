@@ -1,0 +1,565 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   pick Q Design Tokens v2 (Inspired by Material 3 Seed & Surface Elevation)
+   ========================================================================== */
+
+:root,
+[data-theme-mode="light"] {
+  /* Surface & Border */
+  --bg: #f8f9fa;
+  --surface: #ffffff;
+  --surface-2: #f1f2f4;
+  --surface-3: #e9eaee;
+  --surface-glass: rgba(255, 255, 255, 0.84);
+  --line: #e4e4e7;
+  --line-strong: #d4d4d8;
+
+  --chrome:#ececee;
+  /* Typography */
+  --text: #18181b;
+  --text-2: #52525b;
+  --text-3: #61616b;
+
+  /* Default Brand Accent: Violet */
+  --accent: #7c3aed;
+  --accent-solid: #7c3aed;
+  --accent-dim: rgba(124, 58, 237, 0.24);
+  --accent-soft: #f5f3ff;
+  --accent-line: #ddd6fe;
+  --on-accent: #ffffff;
+
+  /* Semantic: Correct / Exam Answered Green */
+  --ok: #10b981;
+  --ok-solid: #10b981;
+  --ok-soft: #ecfdf5;
+  --ok-line: #a7f3d0;
+  --on-ok: #ffffff;
+
+  /* Semantic: Wrong */
+  --bad: #ef4444;
+  --bad-soft: #fef2f2;
+  --bad-line: #fecaca;
+
+  /* Semantic: Mistake-Prone Tag (Yellow) */
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --warn-line: #fcd34d;
+
+  /* Reading Mode Featured Card (High-Contrast Bright Yellow) */
+  --reading-bg: #facc15;
+  --reading-bg-hover: #eab308;
+  --reading-fg: #18181b;
+  --reading-sub: #422006;
+  --reading-line: #ca8a04;
+
+  /* Radius Scale */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-full: 9999px;
+
+  /* Motion Curves & Durations */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-press: 85ms;
+  --dur-fast: 180ms;
+  --dur-normal: 280ms;
+  --dur-chart: 560ms;
+  --dur-slow-blink: 1800ms;
+}
+
+.dark,
+[data-theme-mode="dark"] {
+  --chrome:#08090a;
+  --bg: #0b0c0e;
+  --surface: #14161a;
+  --surface-2: #1b1e23;
+  --surface-3: #24282e;
+  --surface-glass: rgba(20, 22, 26, 0.84);
+  --line: #27272a;
+  --line-strong: #3f3f46;
+
+  --text: #f4f4f5;
+  --text-2: #a1a1aa;
+  --text-3: #a1a1aa;
+
+  --accent: #8b5cf6;
+  --accent-solid: #7c3aed;
+  --accent-dim: rgba(139, 92, 246, 0.38);
+  --accent-soft: rgba(139, 92, 246, 0.2);
+  --accent-line: rgba(139, 92, 246, 0.42);
+
+  --ok: #34d399;
+  --ok-solid: #059669;
+  --ok-soft: rgba(16, 185, 129, 0.16);
+  --ok-line: rgba(52, 211, 153, 0.38);
+
+  --bad: #f87171;
+  --bad-soft: rgba(239, 68, 68, 0.16);
+  --bad-line: rgba(248, 113, 113, 0.38);
+
+  --warn: #fde047;
+  --warn-soft: rgba(234, 179, 8, 0.18);
+  --warn-line: rgba(250, 204, 21, 0.45);
+
+  --reading-bg: #facc15;
+  --reading-bg-hover: #fde047;
+  --reading-fg: #111827;
+  --reading-sub: #1f2937;
+  --reading-line: #fef08a;
+}
+
+/* OLED 纯黑基底变体 */
+.dark[data-oled="true"] {
+  --bg: #000000;
+  --surface: #0d0e11;
+  --surface-2: #16181d;
+  --surface-3: #1f2229;
+  --line: #22242a;
+}
+
+/* 阅读模式亮黄方块卡片样式 */
+.pq-mode-reading {
+  background-color: var(--reading-bg);
+  color: var(--reading-fg);
+  border: 1.5px solid var(--reading-line);
+}
+.pq-mode-reading:hover {
+  background-color: var(--reading-bg-hover);
+}
+
+/* 轮内连对脉冲动效 + 气泡涟漪 + 慢加载闪烁 */
+@keyframes pqStreakPulse {
+  0% { box-shadow: 0 0 0 0 var(--accent-dim); transform: scale(0.96); }
+  45% { box-shadow: 0 0 0 12px transparent; transform: scale(1.03); }
+  100% { box-shadow: 0 0 0 0 transparent; transform: scale(1); }
+}
+.pq-streak-pulse {
+  animation: pqStreakPulse 520ms var(--ease-spring) both;
+}
+
+@keyframes pqSlowBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.28; transform: scale(0.97); }
+}
+.pq-slow-blink {
+  animation: pqSlowBlink var(--dur-slow-blink) ease-in-out infinite;
+}
+
+/* 无障碍与低端机全局降级 */
+@media (prefers-reduced-motion: reduce) {
+  .pq-streak-pulse,
+  .pq-slow-blink {
+    animation: none !important;
+  }
+}
+
+/* font size presets */
+.app-scale-md {
+  --fs-q: 17px;
+  --fs-body: 14px;
+  --fs-label: 12px;
+  --fs-title: 18px;
+  --fs-sub: 13px;
+}
+.app-scale-lg {
+  --fs-q: 19px;
+  --fs-body: 15px;
+  --fs-label: 13px;
+  --fs-title: 19px;
+  --fs-sub: 14px;
+}
+
+@layer components {
+  .t-q {
+    font-size: var(--fs-q);
+    line-height: 1.65;
+  }
+  .t-body {
+    font-size: var(--fs-body);
+    line-height: 1.6;
+  }
+  .t-sub {
+    font-size: var(--fs-sub);
+    line-height: 1.55;
+  }
+  .t-label {
+    font-size: var(--fs-label);
+    line-height: 1.45;
+  }
+  .t-title {
+    font-size: var(--fs-title);
+    line-height: 1.35;
+  }
+
+  .c-bg {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+  .c-surface {
+    background-color: var(--surface);
+  }
+  .c-surface-2 {
+    background-color: var(--surface-2);
+  }
+  .c-surface-3 {
+    background-color: var(--surface-3);
+  }
+  .c-line {
+    border-color: var(--line);
+  }
+  .c-line-strong {
+    border-color: var(--line-strong);
+  }
+  .c-text {
+    color: var(--text);
+  }
+  .c-text-2 {
+    color: var(--text-2);
+  }
+  .c-text-3 {
+    color: var(--text-3);
+  }
+  .c-accent {
+    color: var(--accent);
+  }
+  .c-accent-bg {
+    background-color: var(--accent-soft);
+  }
+  .c-accent-line {
+    border-color: var(--accent-line);
+  }
+  .c-accent-solid {
+    background-color: var(--accent-solid);
+    color: var(--on-accent);
+  }
+  .c-ok {
+    color: var(--ok);
+  }
+  .c-ok-bg {
+    background-color: var(--ok-soft);
+  }
+  .c-ok-line {
+    border-color: var(--ok-line);
+  }
+  .c-bad {
+    color: var(--bad);
+  }
+  .c-bad-bg {
+    background-color: var(--bad-soft);
+  }
+  .c-bad-line {
+    border-color: var(--bad-line);
+  }
+  .c-warn {
+    color: var(--warn);
+  }
+  .c-warn-bg {
+    background-color: var(--warn-soft);
+  }
+  .c-warn-line {
+    border-color: var(--warn-line);
+  }
+  .c-chrome {
+    background-color: var(--chrome);
+    color: var(--text);
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", Inter,
+    system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+code,
+pre,
+.mono {
+  font-family: "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Consolas,
+    "Liberation Mono", monospace;
+  font-variant-ligatures: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+}
+
+.app-fade {
+  animation: appFade 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.app-slide-up {
+  animation: appSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.app-slide-left {
+  animation: appSlideLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes appFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes appSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes appSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes appSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.app-slide-down {
+  animation: appSlideDown 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pagePush {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.page-push {
+  animation: pagePush 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.sheet-up {
+  animation: sheetUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 居中小窗入场 */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.app-pop {
+  animation: popIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 图片自适应：任何图片不超出容器宽度 */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 长串文本（URL / 无空格长词）允许断行，避免溢出 */
+.break-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* App 根容器：文字随用户端宽度自适应换行，长英文串不撑破布局 */
+.app-root {
+  overflow-wrap: anywhere;
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+.pulse-dot {
+  animation: pulseDot 1.4s ease-in-out infinite;
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spinSlow 1s linear infinite;
+}
+
+/* 搜索关键词高亮 */
+.mark {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* 半屏抽屉 */
+.sheet-half {
+  max-height: 56%;
+}
+
+/* 题目正文默认不阻止纵向滚动的惯性 */
+.swipe-host {
+  touch-action: pan-y;
+}
+
+.pq-card {background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+.pq-input {border:1px solid var(--line);background:var(--surface-2);padding:8px;border-radius:10px;min-width:0;color:inherit}
+.pq-primary {background:var(--accent-solid);color:white;padding:12px;border-radius:14px;font-weight:500}
+.pq-primary:disabled {opacity:.45}
+.pq-dense li button,.pq-dense li>div {padding:7px 9px}
+.pq-dense ul {gap:5px;margin-top:8px}
+.pq-formula {display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
+
+.native .compact-bar {display:none}
+
+
+.pq-app, .pq-writing {
+  height:100vh;
+  height:100%;
+  width:100%;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.pq-writing {
+  position:fixed;left:0;right:0;top:0;bottom:0;
+  z-index:9000;box-sizing:border-box;
+  margin:0;max-height:none;max-width:none;
+  background:var(--bg);color:var(--text);
+}
+.writing-halves {
+  display:flex;flex-direction:column;
+  flex:1;min-height:0;padding:0 14px 12px;
+}
+.writing-halves > :first-child {flex:0 1 auto;min-height:0;max-height:45%;overscroll-behavior:contain}
+.writing-editor {display:flex;flex-direction:column;flex:1 1 0;min-height:0;margin-top:10px}
+.pq-writing textarea {font-size:16px;flex:1 1 0;line-height:1.6;padding:0;border:0;box-shadow:none;caret-color:var(--accent)}
+.pq-app :is(.pq-card,.pq-input) {overflow-wrap:anywhere}
+.pq-app label:has(>input.pq-input) {flex-wrap:wrap;gap:.3rem}
+.pq-app [role="dialog"] .pq-input {max-width:100%}
+@media(max-width:410px){
+  .pq-app [role="dialog"] .pq-input {padding:.4rem}
+  .pq-app input[type="text"],.pq-app textarea {font-size:16px}
+}
+
+.pq-app :is(input,textarea,select) {min-width:0;max-width:100%}
+.pq-overlay {top:0;right:0;bottom:0;left:0;overflow:hidden;overscroll-behavior:contain}
+.pq-overlay > button {top:0;right:0;bottom:0;left:0;touch-action:none}
+.pq-overlay > [role="dialog"] {overscroll-behavior:contain}
+.pq-overlay > .app-pop {max-height:94%;overflow-y:auto}
+.pq-app.pq-still .pq-overlay * {animation-duration:1ms!important;transition-duration:1ms!important}
+.pq-app .swipe-host {min-width:0;margin-inline:auto}
+@media(max-height:500px) {
+  .compact-bar {display:none}
+  .pq-app .swipe-host {padding-bottom:1rem}
+  .pq-app .swipe-host ~ * {padding-bottom:.5rem}
+}
+@media(max-width:360px) {
+  .pq-app :is(.px-5,.px-6) {padding-inline:.75rem}
+  .pq-app .t-label {font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .pq-app :where(.rounded-2xl,button.rounded-xl,.pq-card,.pressable,label.rounded-xl) {
+    transition-property:scale,background-color,border-color,color,opacity;
+    transition-duration:150ms;
+    transition-timing-function:ease-out;
+  }
+  .pq-app:not(:has(.pq-still)) :is(button.rounded-2xl,button.rounded-xl,button.pq-card,.pressable,label.rounded-xl,[role="button"].rounded-2xl):not(:disabled):active,
+  .pq-app:not(:has(.pq-still)) .rounded-2xl:has(>button.flex-1:active),
+  .pq-app:not(:has(.pq-still)) :is(section.rounded-2xl,section.pq-card,div.rounded-2xl.border):not(:has(button,input,textarea,select,[role="switch"])):active {
+    scale:.97;
+    transition-duration:85ms;
+  }
+  .pq-app .rounded-2xl:has(>button.flex-1:active)>button:active {scale:1}
+}
+
+.dark[data-accent="violet"] {--accent:#b59aff}
+.dark[data-oled="true"] {--chrome:#000}
+.pq-mode-reading {background:var(--reading-bg);color:var(--reading-fg);border-color:var(--reading-line)}
+.pq-tile {aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:clamp(12px,4vw,22px);border-width:1px;border-radius:var(--r-lg);text-align:left}
+.pq-tile svg {margin-bottom:4px}
+.pq-app .page-push {animation:pqIn 300ms var(--ease-standard) both}
+@keyframes pqIn {from {opacity:.36;transform:translateX(13%)}to{opacity:1;transform:none}}
+.pq-glass {background:var(--surface-glass);backdrop-filter:blur(10px);border:1px solid var(--line-strong);box-shadow:0 8px 24px #0002}
+.pq-spark {animation:pqBadge 320ms var(--ease-spring)}
+@keyframes pqBadge {from {opacity:0;scale:.75} to{opacity:1;scale:1}}
+.pq-app button:not(:disabled):active {scale:.975;transition:scale 85ms ease-out}
+.pq-reading article {user-select:text;-webkit-user-select:text}
+.pq-reading mark {background:#fef08a;color:#422006;border-radius:3px}
+.pq-app .app-pop[role="dialog"] {border-radius:var(--r-xl)}
+.pq-app :is(.pq-primary,.pq-card) {border-radius:var(--r-lg)}
+.pq-app .swipe-host {touch-action:pan-y pinch-zoom}
+.pq-app .pq-still *, .pq-low * {animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
+.pq-low button:active,.pq-app .pq-still button:active {scale:1!important;filter:brightness(.91)}
+@media(prefers-reduced-motion:reduce){
+ .pq-app * {animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;scroll-behavior:auto!important}
+ .pq-app button:active {scale:1!important;filter:brightness(.91)}
+}
+@media(max-height:760px) {
+ .pq-tile {aspect-ratio:auto;min-height:110px;padding:12px;gap:4px}
+}
+@media(min-width:768px) {
+ .pq-tile {aspect-ratio:1;min-width:0;width:100%}
+ .pq-app .pq-tile {padding:clamp(9px,1.35vw,16px)}
+}
+

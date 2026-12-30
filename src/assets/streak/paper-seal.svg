@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 128" class="paper-seal">
+<defs><linearGradient id="violetGlow" x2="1" y2="1"><stop stop-color="#b483ef"/><stop offset="1" stop-color="#6e48b8"/></linearGradient></defs>
+<style>
+.paper-seal .fleck{animation:paper-seal-fly .9s ease-out both}
+.paper-seal .badge{animation:paper-seal-pop .9s ease-out both}
+.paper-seal .wash{animation:paper-seal-wave .9s ease-out both}
+@keyframes paper-seal-fly{0%{opacity:0;transform:scale(.2)}18%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--turn))}}
+@keyframes paper-seal-pop{0%{opacity:0;transform:scale(1.7)}25%{opacity:1;transform:scale(1.12)}65%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-5px)}}
+@keyframes paper-seal-wave{from{transform:scale(.4);opacity:.7}to{transform:scale(1.9);opacity:0}}
+</style><g transform="translate(72 66)"><circle class="wash" r="22" fill="none" stroke="#a18d73" stroke-width="2"/><circle class="wash" r="23" fill="#baa68e" opacity=".4"/><g class="badge"><g transform="rotate(-7)"><rect x="-19" y="-19" width="38" height="38" rx="3" fill="#a14732"/><rect x="-16" y="-16" width="32" height="32" rx="1" fill="none" stroke="#f7e8cf"/><text text-anchor="middle" y="9" font-family="serif" font-size="26" fill="#fff5df">善</text></g></g></g></svg>

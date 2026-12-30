@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="pickQ 应用图标">
+  <rect width="120" height="120" rx="26" fill="#FFFFFF" />
+  <text
+    x="11"
+    y="71"
+    font-size="34"
+    font-weight="500"
+    fill="#18181B"
+    textLength="55"
+    lengthAdjust="spacingAndGlyphs"
+    font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+  >pick</text>
+  <text
+    x="69"
+    y="80"
+    font-size="56"
+    font-weight="700"
+    fill="#7C3AED"
+    textLength="40"
+    lengthAdjust="spacingAndGlyphs"
+    font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+  >Q</text>
+</svg>

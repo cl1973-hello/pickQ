@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 128" class="bamboo-leaves">
+<defs><linearGradient id="violetGlow" x2="1" y2="1"><stop stop-color="#b483ef"/><stop offset="1" stop-color="#6e48b8"/></linearGradient></defs>
+<style>
+.bamboo-leaves .fleck{animation:bamboo-leaves-fly .9s ease-out both}
+.bamboo-leaves .badge{animation:bamboo-leaves-pop .9s ease-out both}
+.bamboo-leaves .wash{animation:bamboo-leaves-wave .9s ease-out both}
+@keyframes bamboo-leaves-fly{0%{opacity:0;transform:scale(.2)}18%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--turn))}}
+@keyframes bamboo-leaves-pop{0%{opacity:0;transform:scale(0.4)}25%{opacity:1;transform:scale(1.12)}65%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-5px)}}
+@keyframes bamboo-leaves-wave{from{transform:scale(.4);opacity:.7}to{transform:scale(1.9);opacity:0}}
+</style><g transform="translate(72 66)"><circle class="wash" r="22" fill="none" stroke="#95ccb0" stroke-width="2"/><g class="fleck" style="--dx:33px;--dy:-30px;--turn:0deg" fill="#357b65"><path d="M-9 5Q-9-4 10-7Q6 4-9 5ZM-7 4L7-5" stroke-width=".6"/></g><g class="fleck" style="--dx:48px;--dy:4px;--turn:38deg" fill="#95ccb0"><path d="M-9 5Q-9-4 10-7Q6 4-9 5ZM-7 4L7-5" stroke-width=".6"/></g><g class="fleck" style="--dx:26px;--dy:35px;--turn:76deg" fill="#357b65"><path d="M-9 5Q-9-4 10-7Q6 4-9 5ZM-7 4L7-5" stroke-width=".6"/></g><g class="fleck" style="--dx:-15px;--dy:40px;--turn:114deg" fill="#95ccb0"><path d="M-9 5Q-9-4 10-7Q6 4-9 5ZM-7 4L7-5" stroke-width=".6"/></g><g class="fleck" style="--dx:-45px;--dy:14px;--turn:152deg" fill="#357b65"><path d="M-9 5Q-9-4 10-7Q6 4-9 5ZM-7 4L7-5" stroke-width=".6"/></g><g class="badge"><g fill="none" stroke="#5f9c83"><ellipse cy="10" rx="23" ry="6"/><ellipse cy="10" rx="15" ry="3"/></g><path d="M-6 7Q-9-7 10-15Q9 1-6 7" fill="#4f9577"/></g></g></svg>

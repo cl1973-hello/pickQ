@@ -10,6 +10,13 @@
 !/vite.config.js
 !/capacitor.config.json
 
+# Only the reviewed Pages workflow is public.
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/pages.yml
+
 !/src/
 /src/**
 !/src/**/

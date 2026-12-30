@@ -1,0 +1,66 @@
+name: Publish pickQ to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build the project site
+        run: npm run build -- --base=/pickQ/
+      - name: Check the site before upload
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs')
+          const assert = require('node:assert/strict')
+          const html = fs.readFileSync('dist/index.html', 'utf8')
+          assert(html.includes('src="/pickQ/assets/'))
+          assert(html.includes('href="/pickQ/pickq-icon.svg"'))
+          assert(fs.statSync('dist/pickq-icon.svg').size > 0)
+          assert(fs.readdirSync('dist/cmaps').some(name => name.endsWith('.bcmap')))
+          const allowed = /^(index\.html|pickq-icon\.svg|assets\/[\w.-]+\.(js|css|woff2?|ttf|svg)|cmaps\/([\w.-]+\.bcmap|LICENSE)|licenses\/[\w.-]+\.txt)$/
+          for (const entry of fs.readdirSync('dist', {recursive: true})) {
+            const path = entry.replaceAll('\\', '/')
+            const stat = fs.lstatSync('dist/' + path)
+            if (stat.isDirectory() && ['assets', 'cmaps', 'licenses'].includes(path)) continue
+            assert(stat.isFile() && allowed.test(path) && !path.includes('/.'), 'Unexpected output: ' + path)
+          }
+          NODE
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the verified site
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -9,7 +9,7 @@
 ## 快速体验
 
 - **Android**　正式签名 APK 已发布。请从上方 Android 发布页下载[安装包apk](https://github.com/cl1973-hello/pickQ/releases/tag/v1.0.0)。
-- **iPhone / iPad**　GitHub Pages 启用后，用 Safari 打开 [pick Q 网页版](https://cl1973-hello.github.io/pickQ/)，点「共享 → 添加到主屏幕」。若看到「作为网页 App 打开」，请打开该选项，再点「添加」。[Apple 操作说明](https://support.apple.com/zh-cn/guide/iphone/iphea86e5236/ios)
+- **iPhone / iPad**　用 Safari 打开 [pick Q 网页版](https://cl1973-hello.github.io/pickQ/)，点「共享 → 添加到主屏幕」。若看到「作为网页 App 打开」，请打开该选项，再点「添加」。[Apple 操作说明](https://support.apple.com/zh-cn/guide/iphone/iphea86e5236/ios)
 - **电脑**　优先[网页](https://cl1973-hello.github.io/pickQ/)直接访问，也可在本地使用详见下方仓库与构建部分。
 
 首次使用时，下载[快速体验题库](docs/快速体验题库.txt)，在首页点「导入题库 → 选择文件导入」，查看校对结果，命名后点「保存并立即刷题」。
